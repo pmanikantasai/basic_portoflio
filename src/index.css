@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply transition-colors duration-300 font-sans;
+    background-color: #F9FAFB;
+    color: #111827;
+  }
+
+  body.dark {
+    background-color: #0A0E1A;
+    color: #F3F4F6;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-800 rounded-full transition-all duration-300;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-gray-700;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphic utilities */
+  .glass-card {
+    @apply bg-white/70 dark:bg-gray-900/60 backdrop-blur-md border border-gray-200/50 dark:border-gray-800/40 shadow-xl;
+  }
+  
+  .glass-navbar {
+    @apply bg-white/80 dark:bg-gray-950/80 backdrop-blur-lg border-b border-gray-200/50 dark:border-gray-800/40;
+  }
+  
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-indigo via-accent-purple to-accent-cyan;
+  }
+  
+  .text-gradient-secondary {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-indigo to-accent-emerald;
+  }
+
+  .btn-gradient {
+    @apply relative overflow-hidden px-6 py-3 rounded-full text-white font-medium bg-gradient-to-r from-accent-indigo via-accent-purple to-accent-cyan shadow-lg shadow-indigo-500/20 dark:shadow-indigo-500/10 hover:shadow-indigo-500/40 dark:hover:shadow-indigo-500/20 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 rounded-full font-medium border border-gray-300 dark:border-gray-800 bg-white/40 dark:bg-gray-950/40 backdrop-blur-sm hover:bg-gray-50 dark:hover:bg-gray-900 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2;
+  }
+
+  .timeline-dot {
+    @apply absolute left-4 md:left-1/2 md:-translate-x-1/2 w-4 h-4 rounded-full bg-accent-indigo border-4 border-gray-50 dark:border-dark-bg shadow-md z-10;
+  }
+}
+
+/* Float custom micro-animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(12px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 8s ease-in-out infinite;
+}
+
+/* Custom styles for progress indicator */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  @apply bg-gradient-to-r from-accent-indigo via-accent-purple to-accent-cyan;
+  transform-origin: 0%;
+  z-index: 100;
+}
